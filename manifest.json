@@ -1,0 +1,18 @@
+{
+  "name": "22's bday — Gabriele Santiago",
+  "short_name": "22's bday",
+  "description": "Planejamento dos 22 anos: dias 04/01, 06/01 e 09/01.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf7fa",
+  "theme_color": "#b497d6",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

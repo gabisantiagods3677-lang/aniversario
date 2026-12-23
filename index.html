@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>22's bday — Gabriele Santiago</title>
+  <meta name="theme-color" content="#b497d6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="22's bday" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdf7fa;
+      --surface: #ffffff;
+      --text: #3d3048;
+      --muted: #7a6b87;
+      --border: #eedff0;
+      --lilac: #b497d6;
+      --lilac-soft: #f3e8ff;
+      --pink: #f4a8c5;
+      --pink-soft: #fdf2f8;
+      --blue: #9bc4e8;
+      --blue-soft: #eef6fc;
+      --sage: #9ec5ab;
+      --sage-soft: #eef7f0;
+      --butter: #f6e29c;
+      --butter-soft: #fef9e7;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(107, 76, 138, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #fdf7fa 0%, #f7f3fc 50%, #f2f8fb 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 16px 20px 12px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(180, 151, 214, 0.25);
+    }
+
+    .brand h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #5b3e78;
+      line-height: 1.1;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .theme-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .pill-lilac { background: var(--lilac-soft); color: #5b3e78; }
+    .pill-pink { background: var(--pink-soft); color: #9c3d65; }
+    .pill-blue { background: var(--blue-soft); color: #2d5d82; }
+    .pill-sage { background: var(--sage-soft); color: #2e6040; }
+    .pill-butter { background: var(--butter-soft); color: #7a5c14; }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+
+    nav button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    nav button:hover {
+      background: var(--lilac-soft);
+      color: #5b3e78;
+    }
+
+    nav button.active {
+      background: #b497d6;
+      border-color: #b497d6;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(180, 151, 214, 0.35);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 0;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #5b3e78;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: #5b3e78;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #f2e8f5;
+      font-size: 0.86rem;
+    }
+
+    th {
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #4f3868;
+    }
+
+    .head-lilac th { background: var(--lilac-soft); }
+    .head-pink th { background: var(--pink-soft); color: #8c3358; }
+    .head-blue th { background: var(--blue-soft); color: #275375; }
+    .head-sage th { background: var(--sage-soft); color: #265436; }
+    .head-butter th { background: var(--butter-soft); color: #6e5210; }
+
+    tr:last-child td { border-bottom: none; }
+
+    tfoot td {
+      font-weight: 700;
+      background: #faf6fc;
+      color: #4f3868;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn {
+      background: #b497d6;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-ghost {
+      background: transparent;
+      color: #9c3d65;
+      border: 1px solid #f4c6d7;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .checklist-item.done {
+      background: #f5fbf6;
+      opacity: 0.8;
+    }
+
+    .checklist-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .checklist-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .checklist-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #7eb58f;
+      cursor: pointer;
+    }
+
+    .note {
+      background: var(--butter-soft);
+      border: 1px solid #f0dca0;
+      color: #6b5212;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+    }
+
+    .status-chip {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .chip-alta { background: #e6f4ea; color: #265c36; }
+    .chip-media { background: #fef3c7; color: #85580f; }
+    .chip-baixa { background: #fce8e6; color: #9c2f27; }
+    .chip-sim { background: #e6f4ea; color: #265c36; }
+    .chip-pendente { background: #f3e8ff; color: #5b3e78; }
+    .chip-nao { background: #fce8e6; color: #9c2f27; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <img src="./icon.svg" alt="Ícone 22's bday" />
+          <div>
+            <h1>22's bday — Gabriele</h1>
+            <p>04/01 (Em casa) • 06/01 (Em casa) • 09/01 (Restaurante)</p>
+          </div>
+        </div>
+        <div class="theme-pills">
+          <span class="pill pill-lilac">Jardim & Borboletas</span>
+          <span class="pill pill-pink">Tons Pastéis</span>
+          <span class="pill pill-sage">RSVP em aberto</span>
+        </div>
+      </div>
+
+      <nav id="tabs">
+        <button class="active" data-tab="geral">GERAL</button>
+        <button data-tab="convidados">CONVIDADOS</button>
+        <button data-tab="comida">COMIDA</button>
+        <button data-tab="lembrancinhas">LEMBRANCINHAS & DESCARTÁVEIS</button>
+        <button data-tab="checklist">CHECKLIST</button>
+        <button data-tab="orcamento">CUSTOS & ORÇAMENTO</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- GERAL -->
+    <section id="tab-geral" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="card kpi-card" style="background: var(--lilac-soft);">
+          <span class="kpi-label">Total de Convites</span>
+          <span class="kpi-value" id="kpi-total-convites">0</span>
+          <span class="kpi-sub">Distribuídos em 3 datas</span>
+        </div>
+        <div class="card kpi-card" style="background: var(--sage-soft);">
+          <span class="kpi-label">Confirmados</span>
+          <span class="kpi-value" id="kpi-confirmados">0</span>
+          <span class="kpi-sub" id="kpi-pendentes">0 pendentes</span>
+        </div>
+        <div class="card kpi-card" style="background: var(--pink-soft);">
+          <span class="kpi-label">Orçamento Previsto</span>
+          <span class="kpi-value" id="kpi-orcamento">R$ 265,00</span>
+          <span class="kpi-sub">Pizzas e bebidas assumidas pelo Painho</span>
+        </div>
+        <div class="card kpi-card" style="background: var(--blue-soft);">
+          <span class="kpi-label">Checklist</span>
+          <span class="kpi-value" id="kpi-checklist">0/0</span>
+          <span class="kpi-sub">Tarefas concluídas</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Resumo por Data de Celebração</h2>
+        <div class="table-wrap">
+          <table>
+            <thead class="head-lilac">
+              <tr>
+                <th>Data / Local</th>
+                <th>Total</th>
+                <th>Confirmados</th>
+                <th>Pendentes</th>
+                <th>Observação</th>
+              </tr>
+            </thead>
+            <tbody id="geral-resumo-dias"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONVIDADOS -->
+    <section id="tab-convidados" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">Adicionar Convidado</h2>
+        <form class="add-row" id="form-add-guest">
+          <input type="text" id="guest-name" placeholder="Nome do convidado" required />
+          <select id="guest-day">
+            <option value="04/01">04/01 (Em casa)</option>
+            <option value="06/01">06/01 (Em casa)</option>
+            <option value="09/01">09/01 (Restaurante)</option>
+          </select>
+          <select id="guest-cat">
+            <option value="Família">Família</option>
+            <option value="Família materna">Família materna</option>
+            <option value="Família paterna">Família paterna</option>
+            <option value="Família de Rafael">Família de Rafael</option>
+            <option value="Amigos">Amigos</option>
+          </select>
+          <select id="guest-prob">
+            <option value="Alta">Alta</option>
+            <option value="Média" selected>Média</option>
+            <option value="Baixa">Baixa</option>
+          </select>
+          <button type="submit" class="btn">+ Adicionar</button>
+        </form>
+      </div>
+
+      <div id="guest-tables-container"></div>
+    </section>
+
+    <!-- COMIDA -->
+    <section id="tab-comida" class="tab-panel">
+      <div class="note">
+        <strong>Atenção:</strong> As pizzas serão feitas pelo <strong>Painho</strong> e as bebidas compradas por ele (custo <strong>R$ 0,00</strong> para você). O dia 09/01 (restaurante) terá comanda individual.
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Prato Principal — Pizzas (Dias 04/01 e 06/01)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead class="head-pink">
+              <tr>
+                <th>Sabor</th>
+                <th>Qtd. Pizzas Grandes</th>
+                <th>Responsável</th>
+                <th>Custo p/ Você</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Calabresa</td><td>3</td><td>Painho</td><td>R$ 0,00</td></tr>
+              <tr><td>Frango c/ Catupiry</td><td>3</td><td>Painho</td><td>R$ 0,00</td></tr>
+              <tr><td>Muçarela / Marguerita</td><td>3</td><td>Painho</td><td>R$ 0,00</td></tr>
+              <tr><td>Carne de Sol / Portuguesa</td><td>2</td><td>Painho</td><td>R$ 0,00</td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>Total Pizzas</td>
+                <td>11 grandes</td>
+                <td>Feito pelo Painho</td>
+                <td>R$ 0,00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Bebidas 100% Não Alcoólicas (Dias 04/01 e 06/01)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead class="head-blue">
+              <tr>
+                <th>Item</th>
+                <th>Detalhe</th>
+                <th>Responsável</th>
+                <th>Custo p/ Você</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Sucos (cajá, laranja, maracujá e morango)</td><td>Polpa / fruta</td><td>Painho</td><td>R$ 0,00</td></tr>
+              <tr><td>Refrigerantes variados</td><td>Sem álcool</td><td>Painho</td><td>R$ 0,00</td></tr>
+              <tr><td>Água e gelo</td><td>Filtro e gelo caseiro</td><td>Casa</td><td>R$ 0,00</td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Total Bebidas</td>
+                <td>R$ 0,00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEMBRANCINHAS & DESCARTÁVEIS -->
+    <section id="tab-lembrancinhas" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">Lembrancinhas, Descartáveis e Toalhas</h2>
+        <div class="note">Sem decoração temática, sem bolo e sem docinhos — foco apenas no essencial.</div>
+        <div class="table-wrap">
+          <table>
+            <thead class="head-sage">
+              <tr>
+                <th>Item</th>
+                <th>Origem / Responsável</th>
+                <th>Valor Previsto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Toalhas de mesa</td><td>Emprestadas com a Tata</td><td>R$ 0,00</td></tr>
+              <tr><td>Descartáveis resistentes (pratos, copos e talheres)</td><td>Shopee</td><td>R$ 90,00</td></tr>
+              <tr><td>Biscoitos amanteigados artesanais (ingredientes)</td><td>Caseiro</td><td>R$ 35,00</td></tr>
+              <tr><td>Embalagens de lembrancinha (saquinhos e fitas)</td><td>Shopee</td><td>R$ 40,00</td></tr>
+              <tr><td>Convites digitais</td><td>WhatsApp</td><td>R$ 0,00</td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Subtotal</td>
+                <td>R$ 165,00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">Checklist de Organização</h2>
+        <form class="add-row" id="form-add-task">
+          <input type="text" id="task-text" placeholder="Nova tarefa..." required style="flex:1; min-width: 220px;" />
+          <select id="task-day">
+            <option value="Geral">Geral</option>
+            <option value="04/01">04/01 (Em casa)</option>
+            <option value="06/01">06/01 (Em casa)</option>
+            <option value="09/01">09/01 (Restaurante)</option>
+          </select>
+          <button type="submit" class="btn">+ Adicionar</button>
+        </form>
+        <div id="checklist-container"></div>
+      </div>
+    </section>
+
+    <!-- CUSTOS & ORÇAMENTO -->
+    <section id="tab-orcamento" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">Orçamento Consolidado</h2>
+        <div class="table-wrap">
+          <table>
+            <thead class="head-butter">
+              <tr>
+                <th>Categoria</th>
+                <th>Observação</th>
+                <th>Valor Previsto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Pizzas (11 grandes)</td><td>Painho assume preparo</td><td>R$ 0,00</td></tr>
+              <tr><td>Bebidas sem álcool</td><td>Painho assume compra</td><td>R$ 0,00</td></tr>
+              <tr><td>Descartáveis (Shopee)</td><td>Pratos, copos e talheres</td><td>R$ 90,00</td></tr>
+              <tr><td>Embalagens de lembrancinha (Shopee)</td><td>Saquinhos e fitas</td><td>R$ 40,00</td></tr>
+              <tr><td>Biscoitos amanteigados</td><td>Ingredientes caseiros</td><td>R$ 35,00</td></tr>
+              <tr><td>Convites digitais (WhatsApp)</td><td>Arte própria</td><td>R$ 0,00</td></tr>
+              <tr><td>Toalhas de mesa (Tata)</td><td>Empréstimo</td><td>R$ 0,00</td></tr>
+              <tr><td>Reserva para imprevistos</td><td>Margem de segurança</td><td>R$ 100,00</td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Total Geral Previsto</td>
+                <td>R$ 265,00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = '22s-bday-state-v2';
+
+    const DEFAULT_GUESTS = [
+      // 04/01 - Família imediata
+      { name: 'Mainha', day: '04/01', cat: 'Família', prob: 'Alta', status: 'Sim' },
+      { name: 'Painho', day: '04/01', cat: 'Família', prob: 'Alta', status: 'Sim' },
+      { name: 'Gabriel', day: '04/01', cat: 'Família', prob: 'Alta', status: 'Sim' },
+      { name: 'Maria Luiza', day: '04/01', cat: 'Família', prob: 'Alta', status: 'Sim' },
+      { name: 'Fanzinho', day: '04/01', cat: 'Família', prob: 'Alta', status: 'Sim' },
+      // 04/01 - Família materna (12)
+      { name: 'Vivi', day: '04/01', cat: 'Família materna', prob: 'Média', status: 'Pendente' },
+      { name: 'Igor de Vivi', day: '04/01', cat: 'Família materna', prob: 'Média', status: 'Pendente' },
+      { name: 'Tata', day: '04/01', cat: 'Família materna', prob: 'Média', status: 'Pendente' },
+      { name: 'Tia Vera', day: '04/01', cat: 'Família materna', prob: 'Média', status: 'Pendente' },
+      { name: 'Everton', day: '04/01', cat: 'Família materna', prob: 'Média', status: 'Pendente' },
+      { name: 'Jardênia', day: '04/01', cat: 'Família materna', prob: 'Média', status: 'Pendente' },
+      { name: 'Laura', day: '04/01', cat: 'Família materna', prob: 'Média', status: 'Pendente' },
+      { name: 'Franciele', day: '04/01', cat: 'Família materna', prob: 'Média', status: 'Pendente' },
+      { name: 'Vandinho', day: '04/01', cat: 'Família materna', prob: 'Média', status: 'Pendente' },
+      { name: 'Gustavo', day: '04/01', cat: 'Família materna', prob: 'Média', status: 'Pendente' },
+      { name: 'Lorenzo', day: '04/01', cat: 'Família materna', prob: 'Média', status: 'Pendente' },
+      { name: 'Heitor', day: '04/01', cat: 'Família materna', prob: 'Média', status: 'Pendente' },
+      // 04/01 - Família paterna (11)
+      { name: 'Duda', day: '04/01', cat: 'Família paterna', prob: 'Média', status: 'Pendente' },
+      { name: 'Bia', day: '04/01', cat: 'Família paterna', prob: 'Média', status: 'Pendente' },
+      { name: 'Sandrinho', day: '04/01', cat: 'Família paterna', prob: 'Média', status: 'Pendente' },
+      { name: 'Fernanda', day: '04/01', cat: 'Família paterna', prob: 'Média', status: 'Pendente' },
+      { name: 'Douglas', day: '04/01', cat: 'Família paterna', prob: 'Média', status: 'Pendente' },
+      { name: 'Sarah', day: '04/01', cat: 'Família paterna', prob: 'Média', status: 'Pendente' },
+      { name: 'Sofia', day: '04/01', cat: 'Família paterna', prob: 'Média', status: 'Pendente' },
+      { name: 'Tia Camila', day: '04/01', cat: 'Família paterna', prob: 'Média', status: 'Pendente' },
+      { name: 'Tio João', day: '04/01', cat: 'Família paterna', prob: 'Média', status: 'Pendente' },
+      { name: 'André', day: '04/01', cat: 'Família paterna', prob: 'Média', status: 'Pendente' },
+      { name: 'Giovana', day: '04/01', cat: 'Família paterna', prob: 'Média', status: 'Pendente' },
+      // 04/01 - Família de Rafael (9)
+      { name: 'Rafael', day: '04/01', cat: 'Família de Rafael', prob: 'Alta', status: 'Sim' },
+      { name: 'Rebeca', day: '04/01', cat: 'Família de Rafael', prob: 'Alta', status: 'Pendente' },
+      { name: 'André (Rafael)', day: '04/01', cat: 'Família de Rafael', prob: 'Média', status: 'Pendente' },
+      { name: 'Aucileide', day: '04/01', cat: 'Família de Rafael', prob: 'Média', status: 'Pendente' },
+      { name: 'Sandra', day: '04/01', cat: 'Família de Rafael', prob: 'Média', status: 'Pendente' },
+      { name: 'César', day: '04/01', cat: 'Família de Rafael', prob: 'Média', status: 'Pendente' },
+      { name: 'Camila', day: '04/01', cat: 'Família de Rafael', prob: 'Média', status: 'Pendente' },
+      { name: 'Helton', day: '04/01', cat: 'Família de Rafael', prob: 'Média', status: 'Pendente' },
+      { name: 'Kaline (Rafael)', day: '04/01', cat: 'Família de Rafael', prob: 'Média', status: 'Pendente' },
+      // 04/01 - Amigos (6)
+      { name: 'Aninha', day: '04/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Karla', day: '04/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Filemon', day: '04/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Junior', day: '04/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Emille', day: '04/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Kaline (amiga)', day: '04/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      // 06/01 (6)
+      { name: 'Emille', day: '06/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Kaline (amiga)', day: '06/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Layane', day: '06/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Joyce', day: '06/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Luanny', day: '06/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Duda Tavares', day: '06/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      // 09/01 (7)
+      { name: 'Alana', day: '09/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Sulicley', day: '09/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Duda', day: '09/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Lawany', day: '09/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Letícia', day: '09/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Malu Medina', day: '09/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' },
+      { name: 'Jéssica', day: '09/01', cat: 'Amigos', prob: 'Alta', status: 'Pendente' }
+    ];
+
+    const DEFAULT_TASKS = [
+      { text: 'Enviar convites digitais via WhatsApp', day: 'Geral', done: false },
+      { text: 'Comprar descartáveis resistentes na Shopee', day: 'Geral', done: false },
+      { text: 'Comprar embalagens de lembrancinha na Shopee', day: 'Geral', done: false },
+      { text: 'Pegar toalhas de mesa emprestadas com a Tata', day: '04/01', done: false },
+      { text: 'Fazer biscoitos amanteigados artesanais', day: '04/01', done: false },
+      { text: 'Alinhar preparo das pizzas e compra das bebidas com o Painho', day: '04/01', done: false },
+      { text: 'Alinhar pizzas e bebidas com o Painho para as 6 amigas', day: '06/01', done: false },
+      { text: 'Escolher restaurante e reservar mesa (7 amigas + Gabriele)', day: '09/01', done: false }
+    ];
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+      guests: DEFAULT_GUESTS,
+      tasks: DEFAULT_TASKS
+    };
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    // Tabs
+    document.querySelectorAll('#tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function renderAll() {
+      const total = state.guests.length;
+      const conf = state.guests.filter(g => g.status === 'Sim').length;
+      const pend = state.guests.filter(g => g.status === 'Pendente').length;
+      document.getElementById('kpi-total-convites').textContent = total;
+      document.getElementById('kpi-confirmados').textContent = conf;
+      document.getElementById('kpi-pendentes').textContent = `${pend} pendentes`;
+
+      const doneTasks = state.tasks.filter(t => t.done).length;
+      document.getElementById('kpi-checklist').textContent = `${doneTasks}/${state.tasks.length}`;
+
+      // Resumo por dia
+      const dayConfigs = [
+        { key: '04/01', label: '04/01 (Segunda — Em casa)', head: 'head-lilac', obs: 'Família, materna, paterna, Rafael e amigos' },
+        { key: '06/01', label: '06/01 (Quarta — Em casa)', head: 'head-pink', obs: 'Encontro com 6 amigas' },
+        { key: '09/01', label: '09/01 (Sábado — Restaurante)', head: 'head-blue', obs: 'Comanda individual' }
+      ];
+
+      const resumoBody = document.getElementById('geral-resumo-dias');
+      resumoBody.innerHTML = dayConfigs.map(d => {
+        const list = state.guests.filter(g => g.day === d.key);
+        const c = list.filter(g => g.status === 'Sim').length;
+        const p = list.filter(g => g.status === 'Pendente').length;
+        return `<tr>
+          <td><strong>${d.label}</strong></td>
+          <td>${list.length}</td>
+          <td>${c}</td>
+          <td>${p}</td>
+          <td>${d.obs}</td>
+        </tr>`;
+      }).join('');
+
+      // 3 Tabelas de convidados
+      const container = document.getElementById('guest-tables-container');
+      container.innerHTML = dayConfigs.map(d => {
+        const list = state.guests
+          .map((g, idx) => ({ ...g, idx }))
+          .filter(g => g.day === d.key);
+        const c = list.filter(g => g.status === 'Sim').length;
+        const p = list.filter(g => g.status === 'Pendente').length;
+
+        const rows = list.map(g => `
+          <tr>
+            <td><strong>${g.name}</strong></td>
+            <td>
+              <select onchange="updateGuest(${g.idx}, 'cat', this.value)">
+                ${['Família','Família materna','Família paterna','Família de Rafael','Amigos'].map(opt =>
+                  `<option value="${opt}" ${g.cat === opt ? 'selected' : ''}>${opt}</option>`
+                ).join('')}
+              </select>
+            </td>
+            <td>
+              <select onchange="updateGuest(${g.idx}, 'prob', this.value)">
+                ${['Alta','Média','Baixa'].map(opt =>
+                  `<option value="${opt}" ${g.prob === opt ? 'selected' : ''}>${opt}</option>`
+                ).join('')}
+              </select>
+            </td>
+            <td>
+              <select onchange="updateGuest(${g.idx}, 'status', this.value)">
+                ${['Sim','Pendente','Não'].map(opt =>
+                  `<option value="${opt}" ${g.status === opt ? 'selected' : ''}>${opt}</option>`
+                ).join('')}
+              </select>
+            </td>
+            <td><button class="btn btn-ghost" onclick="removeGuest(${g.idx})">Remover</button></td>
+          </tr>
+        `).join('');
+
+        return `
+          <div class="card">
+            <h2 class="section-title">${d.label} <span class="pill pill-lilac">${list.length} convites</span></h2>
+            <div class="table-wrap">
+              <table>
+                <thead class="${d.head}">
+                  <tr>
+                    <th>Nome</th>
+                    <th>Categoria / Nicho</th>
+                    <th>Probabilidade</th>
+                    <th>Confirmou?</th>
+                    <th>Ação</th>
+                  </tr>
+                </thead>
+                <tbody>${rows || '<tr><td colspan="5">Nenhum convidado.</td></tr>'}</tbody>
+                <tfoot>
+                  <tr>
+                    <td>Subtotal</td>
+                    <td>${list.length} convidados</td>
+                    <td>—</td>
+                    <td>${c} sim / ${p} pendentes</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Checklist
+      const chk = document.getElementById('checklist-container');
+      chk.innerHTML = state.tasks.map((t, i) => `
+        <div class="checklist-item ${t.done ? 'done' : ''}">
+          <div class="checklist-left">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${i})" />
+            <span>${t.text}</span>
+          </div>
+          <span class="pill pill-lilac">${t.day}</span>
+          <button class="btn btn-ghost" onclick="removeTask(${i})">×</button>
+        </div>
+      `).join('');
+    }
+
+    window.updateGuest = (idx, field, val) => { state.guests[idx][field] = val; save(); };
+    window.removeGuest = (idx) => { state.guests.splice(idx, 1); save(); };
+    window.toggleTask = (idx) => { state.tasks[idx].done = !state.tasks[idx].done; save(); };
+    window.removeTask = (idx) => { state.tasks.splice(idx, 1); save(); };
+
+    document.getElementById('form-add-guest').addEventListener('submit', e => {
+      e.preventDefault();
+      state.guests.push({
+        name: document.getElementById('guest-name').value.trim(),
+        day: document.getElementById('guest-day').value,
+        cat: document.getElementById('guest-cat').value,
+        prob: document.getElementById('guest-prob').value,
+        status: 'Pendente'
+      });
+      e.target.reset();
+      save();
+    });
+
+    document.getElementById('form-add-task').addEventListener('submit', e => {
+      e.preventDefault();
+      state.tasks.push({
+        text: document.getElementById('task-text').value.trim(),
+        day: document.getElementById('task-day').value,
+        done: false
+      });
+      e.target.reset();
+      save();
+    });
+
+    renderAll();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

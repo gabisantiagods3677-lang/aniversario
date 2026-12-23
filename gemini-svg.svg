@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#fdf2f8" />
+  <circle cx="256" cy="256" r="190" fill="#f3e8ff" />
+  <path d="M256 245 C220 175, 130 165, 128 228 C126 272, 185 288, 232 270 C192 290, 152 325, 178 358 C202 388, 244 352, 256 292 C268 352, 310 388, 334 358 C360 325, 320 290, 280 270 C327 288, 386 272, 384 228 C382 165, 292 175, 256 245 Z" fill="#b497d6" />
+  <line x1="256" y1="220" x2="256" y2="310" stroke="#6b4c8a" stroke-width="10" stroke-linecap="round" />
+  <text x="256" y="425" font-family="sans-serif" font-size="56" font-weight="700" fill="#6b4c8a" text-anchor="middle">22's</text>
+</svg>
